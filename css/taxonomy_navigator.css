@@ -1,0 +1,105 @@
+.taxonomy-navigator {
+  display: flex;
+  overflow-x: auto;
+  width: 100%;
+  height: 80vh;
+  background: #f9f9f9;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  padding: 1rem;
+}
+
+.taxonomy-panel-root,
+.taxonomy-panel {
+  flex: 0 0 300px;
+  min-width: 280px;
+  margin-right: 1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  padding: 1rem;
+  overflow-y: auto;
+  transition: transform 0.3s ease;
+}
+
+.taxonomy-card {
+  cursor: pointer;
+  padding: 0.6rem 1rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: #f3f3f3;
+  transition: background 0.2s ease;
+}
+.taxonomy-card:hover {
+  background: #e6e6e6;
+}
+.taxonomy-card-name {
+  font-weight: 600;
+  color: #333;
+}
+
+/* ==========================================================================
+   ESTILOS DE ESTRUCTURA (SPLIT-VIEW)
+   ========================================================================== */
+
+/* Contenedor principal: Dos columnas en escritorio */
+.taxonomy-layout-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start; /* Evita que los paneles se estiren verticalmente más de lo necesario */
+}
+
+/* Panel Izquierdo (Navegador de Taxonomía) */
+.taxonomy-sidebar {
+  width: 300px;
+  min-width: 200px;
+  max-width: 60vw;
+  resize: horizontal; /* Permite arrastrar para cambiar el ancho en PC */
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  padding-bottom: 10px;
+}
+
+/* Panel Derecho (Contenido de la Vista) */
+.taxonomy-main {
+  flex: 1;
+  width: 100%;
+  padding: 20px;
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  min-height: 400px;
+  overflow-x: auto;
+  box-sizing: border-box;
+}
+
+/* Breadcrumb (Ruta de navegación) */
+.taxonomy-breadcrumb {
+  font-size: 0.9em;
+  color: #666;
+  margin-bottom: 15px;
+  font-weight: bold;
+  min-height: 20px;
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN (MÓVILES Y TABLETS)
+   ========================================================================== */
+@media (max-width: 992px) {
+  .taxonomy-layout-container {
+    flex-direction: column; /* Apila el panel derecho debajo del izquierdo */
+    gap: 15px;
+  }
+
+  .taxonomy-sidebar {
+    width: 100%;       /* Ocupa todo el ancho de la pantalla */
+    max-width: 100%;
+    min-width: 100%;
+    resize: none;      /* Desactiva la opción de arrastrar el ancho en móvil */
+  }
+
+  .taxonomy-main {
+    min-height: auto;  /* Permite que la altura se adapte al contenido en móvil */
+  }
+}

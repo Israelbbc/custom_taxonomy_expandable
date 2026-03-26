@@ -1,0 +1,12 @@
+expandable:
+  version: 1.x
+  js:
+    js/taxonomy_navigator.js: {}
+  css:
+    theme:
+      css/taxonomy_navigator.css: {}
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+    - core/jquery
+

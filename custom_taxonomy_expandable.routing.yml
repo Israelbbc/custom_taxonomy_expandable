@@ -1,0 +1,17 @@
+custom_taxonomy_expandable.children:
+  path: '/taxonomy-expandable/children/{tid}'
+  defaults:
+    _controller: '\Drupal\custom_taxonomy_expandable\Controller\TaxonomyExpandableController::children'
+    _title: 'Children terms'
+  requirements:
+    _permission: 'access content'
+    tid: '\d+'
+
+custom_taxonomy_expandable.view_results:
+  path: '/taxonomy-expandable/results/{view_id}/{display_id}/{tid}'
+  defaults:
+    _controller: '\Drupal\custom_taxonomy_expandable\Controller\TaxonomyExpandableController::viewResults'
+    _title: 'Cargar Vista por AJAX'
+  requirements:
+    _permission: 'access content'
+    tid: '\d+'

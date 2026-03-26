@@ -1,0 +1,8 @@
+name: 'Custom Taxonomy Expandable'
+type: module
+description: 'Muestra términos raíz de una taxonomía y permite expandir sus hijos mediante AJAX.'
+core_version_requirement: ^10 || ^11
+package: 'Custom'
+dependencies:
+  - taxonomy
+

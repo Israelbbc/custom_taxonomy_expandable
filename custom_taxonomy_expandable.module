@@ -1,0 +1,17 @@
+<?php
+
+/**
+ * Implements hook_theme().
+ */
+function custom_taxonomy_expandable_theme($existing, $type, $theme, $path) {
+  return [
+    'taxonomy_expandable' => [
+      // Añadimos 'vid' para saber cuándo estamos renderizando el bloque principal inicial
+      'variables' => [
+        'terms' => NULL,
+        'vid' => NULL,
+      ],
+      'template' => 'taxonomy-expandable',
+    ],
+  ];
+}

@@ -1,0 +1,37 @@
+{% if vid %}
+<div class="taxonomy-layout-container">
+  
+  <div id="taxonomy-navigator" class="taxonomy-navigator taxonomy-sidebar">
+{% endif %}
+
+    <div class="taxonomy-panel-root active" data-level="0">
+      {% for item in terms %}
+        {% set term = item.entity %}
+        {% set has_children = item.has_children %}
+        
+        <div class="taxonomy-card {{ has_children ? 'has-children' : 'is-leaf' }}" data-tid="{{ term.id() }}" data-name="{{ term.name.value }}">
+          <div class="taxonomy-card-name" style="display: flex; justify-content: space-between; align-items: center; cursor: pointer;">
+            <span>{{ term.name.value }}</span>
+            {% if has_children %}
+              <span class="expand-icon" aria-label="Expandir">▶</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+
+{% if vid %}
+  </div> <div id="taxonomy-content-results" class="taxonomy-content-results taxonomy-main">
+    
+    <div id="taxonomy-breadcrumb" class="taxonomy-breadcrumb"></div>
+    
+    <div id="taxonomy-results-inner">
+      <div class="empty-state" style="text-align: center; color: #666; margin-top: 50px;">
+        <p>Selecciona una categoría en el menú de la izquierda para ver su contenido.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div> 
+{% endif %}
